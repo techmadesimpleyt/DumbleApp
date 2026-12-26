@@ -97,7 +97,7 @@ struct SetupView: View {
 
                     if playerNames.count > 2 {
                         Button {
-                            withAnimation { playerNames.remove(at: idx) }
+                            withAnimation { _ = playerNames.remove(at: idx) }
                         } label: {
                             Image(systemName: "xmark.circle.fill")
                                 .font(.system(size: 22))

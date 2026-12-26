@@ -98,12 +98,13 @@ struct GameView: View {
     private var addScoresButton: some View {
         GoldButton(
             label: "Add Round Scores",
+            action: {
+                let map = pointsMap.compactMapValues { Int($0) }
+                store.commitRound(pointsMap: map)
+                pointsMap = [:]
+            },
             disabled: game.activePlayers.isEmpty
-        ) {
-            let map = pointsMap.compactMapValues { Int($0) }
-            store.commitRound(pointsMap: map)
-            pointsMap = [:]
-        }
+        )
     }
 }
 
